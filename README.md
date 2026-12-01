@@ -49,9 +49,11 @@ DISCORD_TOKEN=your-discord-bot-token
 DATABASE_URL=postgresql://user:password@host:5432/database
 FLASK_SECRET_KEY=replace-with-a-long-random-value
 DASHBOARD_PASSWORD=choose-a-dashboard-password
+RAINBOW_NAMES=Alice,Bob
 ```
 
 The bot initializes its required statistics tables in the configured PostgreSQL database when it starts.
+`RAINBOW_NAMES` is an optional comma-separated list or JSON array; matching seating names are displayed with rainbow-colored text, regardless of capitalization.
 
 ## Running Locally
 

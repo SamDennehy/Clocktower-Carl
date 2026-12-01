@@ -1,3 +1,4 @@
+import json
 import threading
 import asyncio
 from functools import wraps
@@ -18,6 +19,21 @@ def add_log(message):
 
 def get_logs():
     return bot.get_logs()
+
+
+def get_rainbow_names():
+    configured_names = os.getenv('RAINBOW_NAMES', '').strip()
+    if not configured_names:
+        return []
+
+    if configured_names.startswith('['):
+        names = json.loads(configured_names)
+        if not isinstance(names, list) or not all(isinstance(name, str) for name in names):
+            raise ValueError('RAINBOW_NAMES must be a JSON array of strings.')
+    else:
+        names = configured_names.split(',')
+
+    return [name.strip() for name in names if name.strip()]
 
 
 def parse_discord_http_response(error):
@@ -84,7 +100,7 @@ def start_bot_for_request():
 
 @app.route('/')
 def home():
-    return render_template('grimoire.html')
+    return render_template('grimoire.html', rainbow_names=get_rainbow_names())
 
 
 @app.route('/leaderboard')

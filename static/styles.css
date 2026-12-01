@@ -469,6 +469,16 @@ h1 {
 	cursor: pointer;
 }
 
+.player-seat-name.rainbow-name {
+	background-image: linear-gradient(90deg, #ff4d4d, #ffb84d, #fff34d, #51e36b, #4dcfff, #8b70ff, #ff4dca);
+	background-clip: text;
+	-webkit-background-clip: text;
+	color: transparent;
+	-webkit-text-stroke: 0.5px #000;
+	-webkit-text-fill-color: transparent;
+	text-shadow: none;
+}
+
 .player-seat-button.dead {
 	border-color: #010101;
 	color: rgb(132, 131, 131);

@@ -517,6 +517,9 @@ if (seatingForm) {
     }
 
     function renderSeating(names) {
+        const rainbowNames = new Set(
+            (window.rainbowNames || []).map(name => name.trim().toLowerCase())
+        );
         const seatStatuses = getSeatStatuses();
         seating.innerHTML = "";
         let travelerCount = 0;
@@ -527,7 +530,9 @@ if (seatingForm) {
             const seatButton = document.createElement("button");
             const ghostVoteButton = document.createElement("button");
             const status = seatStatuses[index];
-            const hasGhostVote = status === "ghostVote" || status?.ghostVote === true;
+            const hasGhostVote = typeof status === "object" && status !== null
+                ? status.ghostVote !== false
+                : true;
             const isDead = status === true || status?.dead === true;
 
             if (isTraveler) {
@@ -541,7 +546,13 @@ if (seatingForm) {
             
             seatButton.type = "button";
             seatButton.className = "player-seat-button";
-            seatButton.textContent = name;
+            const seatName = document.createElement("span");
+            seatName.className = "player-seat-name";
+            seatName.textContent = name;
+            if (rainbowNames.has(name.toLowerCase())) {
+                seatName.classList.add("rainbow-name");
+            }
+            seatButton.appendChild(seatName);
             seatButton.classList.toggle("dead", isDead);
             seatButton.setAttribute("aria-pressed", String(isDead));
             seatButton.setAttribute("aria-label", `${name}: ${isDead ? "dead" : "alive"}. Toggle status`);
@@ -559,8 +570,7 @@ if (seatingForm) {
             ghostVoteButton.classList.toggle("dead", !hasGhostVote);
             ghostVoteButton.setAttribute("aria-pressed", String(hasGhostVote));
             ghostVoteButton.setAttribute("aria-label", `${name}: Ghost vote. Toggle status`);
-            const statuses = getSeatStatuses();
-            if (!statuses[index].dead) {
+            if (!isDead) {
                 ghostVoteButton.style.visibility = "hidden";
             }
             ghostVoteButton.addEventListener("click", function() {
@@ -585,7 +595,12 @@ if (seatingForm) {
             .filter(Boolean);
 
         sessionStorage.setItem("playerNames", JSON.stringify(names));
-        const seatStatuses = getSeatStatuses().slice(0, names.length);
+        const seatStatuses = getSeatStatuses()
+            .slice(0, names.length)
+            .map(status => ({
+                dead: status === true || status?.dead === true,
+                ghostVote: true
+            }));
         while (seatStatuses.length < names.length) {
             seatStatuses.push({ dead: false, ghostVote: true });
         }

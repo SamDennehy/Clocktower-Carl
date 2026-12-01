@@ -83,6 +83,7 @@
             </form>
         </section>
     </main>
+    <script>window.rainbowNames = {{ rainbow_names | tojson }};</script>
     <script src="{{ url_for('static', filename='scripts.js') }}"></script>
 </body>
 </html>
