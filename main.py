@@ -35,6 +35,20 @@ def get_rainbow_names():
 
     return [name.strip() for name in names if name.strip()]
 
+def get_gold_names():
+    configured_names = os.getenv('GOLD_NAMES', '').strip()
+    if not configured_names:
+        return []
+
+    if configured_names.startswith('['):
+        names = json.loads(configured_names)
+        if not isinstance(names, list) or not all(isinstance(name, str) for name in names):
+            raise ValueError('GOLD_NAMES must be a JSON array of strings.')
+    else:
+        names = configured_names.split(',')
+
+    return [name.strip() for name in names if name.strip()]
+
 
 def parse_discord_http_response(error):
     response = getattr(error, "response", None)
@@ -100,7 +114,7 @@ def start_bot_for_request():
 
 @app.route('/')
 def home():
-    return render_template('grimoire.html', rainbow_names=get_rainbow_names())
+    return render_template('grimoire.html', rainbow_names=get_rainbow_names(), gold_names=get_gold_names())
 
 
 @app.route('/leaderboard')

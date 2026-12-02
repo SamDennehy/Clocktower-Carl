@@ -474,7 +474,17 @@ h1 {
 	background-clip: text;
 	-webkit-background-clip: text;
 	color: transparent;
-	-webkit-text-stroke: 0.5px #000;
+	-webkit-text-stroke: 0.05px #ffffff;
+	-webkit-text-fill-color: transparent;
+	text-shadow: 2px 2px 2px #111;
+}
+
+.player-seat-name.gold-name {
+	background-image: linear-gradient(90deg, #ffd700, #ffec8b, #fff34d);
+	background-clip: text;
+	-webkit-background-clip: text;
+	color: transparent;
+	-webkit-text-stroke: 0.05px #ffffff;
 	-webkit-text-fill-color: transparent;
 	text-shadow: 2px 2px 2px #111;
 }

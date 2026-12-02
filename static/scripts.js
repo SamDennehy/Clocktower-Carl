@@ -520,6 +520,9 @@ if (seatingForm) {
         const rainbowNames = new Set(
             (window.rainbowNames || []).map(name => name.trim().toLowerCase())
         );
+        const goldNames = new Set(
+            (window.goldNames || []).map(name => name.trim().toLowerCase())
+        );
         const seatStatuses = getSeatStatuses();
         seating.innerHTML = "";
         let travelerCount = 0;
@@ -549,7 +552,10 @@ if (seatingForm) {
             const seatName = document.createElement("span");
             seatName.className = "player-seat-name";
             seatName.textContent = name;
-            if (rainbowNames.has(name.toLowerCase())) {
+            if (goldNames.has(name.toLowerCase())) {
+                seatName.classList.add("gold-name");
+            }
+            else if (rainbowNames.has(name.toLowerCase())) {
                 seatName.classList.add("rainbow-name");
             }
             seatButton.appendChild(seatName);
