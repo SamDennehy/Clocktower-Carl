@@ -476,7 +476,7 @@ h1 {
 	color: transparent;
 	-webkit-text-stroke: 0.5px #000;
 	-webkit-text-fill-color: transparent;
-	text-shadow: none;
+	text-shadow: 2px 2px 2px #111;
 }
 
 .player-seat-button.dead {
