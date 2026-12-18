@@ -116,6 +116,9 @@ def start_bot_for_request():
 def home():
     return render_template('grimoire.html', rainbow_names=get_rainbow_names(), gold_names=get_gold_names())
 
+@app.route('/health')
+def health():
+    return "OK", 200
 
 @app.route('/leaderboard')
 def leaderboard_page():
