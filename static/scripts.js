@@ -722,3 +722,18 @@ function calculateAndUpdateCharacterCount(playerCount, travelerCount) {
     updateCharacterCount(characterCountDict, playerCount, travelerCount);
 }
 
+function soundboardPlay(soundId) {
+    const audioElement = document.getElementById(soundId);
+    if (audioElement) {
+        audioElement.currentTime = 0;
+        audioElement.play();
+    }
+}
+
+function stopAllSounds() {
+    const audioElements = document.querySelectorAll("audio");
+    audioElements.forEach(audio => {
+        audio.pause();
+        audio.currentTime = 0;
+    });
+}

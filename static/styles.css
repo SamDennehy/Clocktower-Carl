@@ -1017,8 +1017,8 @@ button:hover {
 	margin: 0 auto 1rem;
 	padding: 0.75rem 1rem;
 	border: 0;
-	border-radius: 0;
-	background: transparent;
+	border-radius: 20px;
+	background: rgb(67, 20, 68);
 	color: #ffffff;
 	font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
 	font-size: clamp(2rem, 5vw, 4rem);
@@ -1031,10 +1031,25 @@ button:hover {
 }
 
 .grimoire-shell .talking-button:hover {
-	background: transparent;
+	background: rgb(97, 31, 97);
 }
 
 .grimoire-shell .talking-button:focus-visible {
 	outline: 2px solid #f7d774;
 	outline-offset: 4px;
+}
+
+.soundboard-heading {
+	margin-top: 1rem;
+	margin-bottom: 0.5rem;
+	display: flex;
+	justify-content: center;
+}
+
+.soundboard {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5rem;
+	margin-top: 1rem;
 }

@@ -35,6 +35,18 @@
                 <source src="{{ url_for('static', filename='sean.mp3') }}" type="audio/mpeg">
                 Your browser does not support the audio element.
             </audio>
+            <audio id="airhorn-audio">
+                <source src="{{ url_for('static', filename='airhorn.mp3') }}" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+            <audio id="shutup-audio">
+                <source src="{{ url_for('static', filename='shutup.mp3') }}" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+            <audio id="silence-audio">
+                <source src="{{ url_for('static', filename='silence.mp3') }}" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
             <p id="watching-message" class="watching-message">CARL IS WATCHING</p>
             <div class="timer-carl-stage">
                 <div id="timer-hats" class="timer-hats" aria-hidden="true"></div>
@@ -80,6 +92,20 @@
                 </div>
                 <input type="text" id="player-names" name="players" autocomplete="off" placeholder="Dean,Sam,Ferdia,Seán..." required>
                 <button type="submit">Display Seats</button>
+
+                <h3 class="soundboard-heading">Soundboard</h3>
+                <div id="soundboard" class="soundboard">
+                    <button type="button" id="play-chimes" onclick="soundboardPlay('chime-audio')">Chimes</button>
+                    <button type="button" id="play-screaming" onclick="soundboardPlay('screaming-audio')">Screaming</button>
+                    <button type="button" id="play-ymca" onclick="soundboardPlay('ymca-audio')">YMCA</button>
+                    <button type="button" id="play-alarm" onclick="soundboardPlay('alarm-audio')">Alarm</button>
+                    <button type="button" id="play-sean" onclick="soundboardPlay('sean-audio')">Sean</button>
+                    <button type="button" id="play-airhorn" onclick="soundboardPlay('airhorn-audio')">Air Horn</button>
+                    <button type="button" id="play-shutup" onclick="soundboardPlay('shutup-audio')">Shut Up</button>
+                    <button type="button" id="play-silence" onclick="soundboardPlay('silence-audio')">Silence</button>
+                    <br>
+                    <button type="button" id="stop-all-sounds" onclick="stopAllSounds()">Stop All Sounds</button>
+                </div>
             </form>
         </section>
     </main>
