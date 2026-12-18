@@ -77,9 +77,14 @@ if (leaderboardList && leaderboardStatus) {
 
 if (talkingButton) {
     talkingButton.addEventListener("click", function() {
-        const isTalking = talkingButton.getAttribute("aria-pressed") === "true";
-        talkingButton.setAttribute("aria-pressed", !isTalking);
-        talkingButton.textContent = !isTalking ? "Hell's Librarian is in play" : "Please discuss one at a time";
+        const hellActive = talkingButton.getAttribute("aria-pressed") !== "true";
+        talkingButton.setAttribute("aria-pressed", String(hellActive));
+        talkingButton.textContent = hellActive ? "Hell's Librarian is in play" : "Please discuss one at a time";
+        const timerCarl = document.querySelector(".timer-carl");
+        if (timerCarl) {
+            timerCarl.classList.toggle("hell-active", hellActive);
+        }
+        talkingButton.classList.toggle("hell-active", hellActive);
     });
 }
 

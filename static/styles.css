@@ -295,12 +295,24 @@ h1 {
 	opacity: 0;
 }
 
+.timer-carl-hell {
+	opacity: 0;
+}
+
 .timer-carl.timer-expired .timer-carl-image {
 	opacity: 0 !important;
 }
 
 .timer-carl.timer-expired .timer-carl-crazy {
 	opacity: 1;
+}
+
+.timer-carl.hell-active img:not(.timer-carl-hell) {
+	opacity: 0 !important;
+}
+
+.timer-carl.hell-active .timer-carl-hell {
+	opacity: 1 !important;
 }
 
 .timer-content {
@@ -1009,6 +1021,10 @@ button:hover {
 	color: #fa0089;
 	flex-basis: 100%;
 	font-size: 1.5rem;
+}
+.grimoire-shell .talking-button.hell-active {
+	color: #ff2a00;
+	text-shadow: 4px 4px 0 rgb(77, 14, 1);
 }
 
 .grimoire-shell .talking-button {
