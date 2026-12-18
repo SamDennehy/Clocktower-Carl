@@ -80,11 +80,16 @@ if (talkingButton) {
         const hellActive = talkingButton.getAttribute("aria-pressed") !== "true";
         talkingButton.setAttribute("aria-pressed", String(hellActive));
         talkingButton.textContent = hellActive ? "Hell's Librarian is in play" : "Please discuss one at a time";
+        document.body.classList.toggle("hell-active", hellActive);
         const timerCarl = document.querySelector(".timer-carl");
         if (timerCarl) {
             timerCarl.classList.toggle("hell-active", hellActive);
         }
         talkingButton.classList.toggle("hell-active", hellActive);
+        const seating = document.getElementById("player-seating");
+        if (seating) {
+            seating.classList.toggle("hell-active", hellActive);
+        }
     });
 }
 

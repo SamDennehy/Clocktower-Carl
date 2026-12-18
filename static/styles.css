@@ -452,6 +452,10 @@ h1 {
 	transform: translate(-50%, -50%);
 }
 
+.player-seating.hell-active::before {
+	background-image: url("carlhell.png");
+}
+
 .player-seat {
 	position: absolute;
 	top: 50%;
@@ -1068,4 +1072,118 @@ button:hover {
 	justify-content: center;
 	gap: 0.5rem;
 	margin-top: 1rem;
+}
+
+body.hell-active {
+	background-color: #16090b;
+	color: #f5e5df;
+	text-shadow: 2px 2px 2px #080304;
+}
+
+body.hell-active .banner,
+body.hell-active .grimoire-banner {
+	background-color: #3b1117;
+	border-color: #812a24;
+}
+
+body.hell-active .page-navigation {
+	background-color: #1d090d;
+	border-bottom-color: #642027;
+}
+
+body.hell-active .grimoire-shell {
+	background-color: #1b0b0e;
+}
+
+body.hell-active .watching-message,
+body.hell-active .hungry-message {
+	text-shadow: 4px 4px 0 #631c21;
+}
+
+body.hell-active .timer-carl {
+	border-color: #963027;
+	background: rgba(48, 12, 16, 0.9);
+}
+
+body.hell-active .grimoire-shell label {
+	color: #f1c7b5;
+}
+
+body.hell-active .grimoire-shell input,
+body.hell-active .grimoire-shell select {
+	border-color: #79302a;
+	background: rgba(36, 12, 15, 0.95);
+	color: #fff0e8;
+}
+
+body.hell-active .grimoire-shell select option {
+	background-color: #210c10;
+	color: #fff0e8;
+}
+
+body.hell-active button,
+body.hell-active .grimoire-shell button {
+	background-color: #70211d;
+	color: #fff0e8;
+}
+
+body.hell-active button:hover,
+body.hell-active .grimoire-shell button:hover {
+	background-color: #a33125;
+}
+
+body.hell-active .player-seating {
+	border-color: rgba(150, 48, 39, 0.85);
+	background: rgba(55, 14, 18, 0.35);
+}
+
+body.hell-active .player-seating::before {
+	border-color: rgba(231, 155, 126, 0.55);
+}
+
+body.hell-active .player-seat-button {
+	border-color: #87302a;
+	background: rgba(73, 21, 24, 0.88);
+	color: #fff0e8;
+}
+
+body.hell-active .player-seat-traveler .player-seat-button {
+	border-color: rgba(169, 57, 39, 0.9);
+	background: rgba(112, 33, 29, 0.9);
+}
+
+body.hell-active .player-seat-button.dead,
+body.hell-active .player-seat-traveler .player-seat-button.dead {
+	border-color: #010101;
+	background: rgba(10, 10, 10, 0.88);
+	color: rgb(132, 131, 131);
+}
+
+body.hell-active .player-seat-button:focus-visible {
+	outline-color: #f0a36f;
+}
+
+body.hell-active :is(
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6,
+	p,
+	label,
+	a,
+	button:not(.talking-button):not(.player-seat-button),
+	input,
+	select,
+	option
+) {
+	color: #ffd84a !important;
+	text-shadow: 0 0 3px #ff6500, 0 0 8px #b51a0b !important;
+	transform: rotate(180deg);
+}
+
+body.hell-active .grimoire-shell input::placeholder {
+	color: #ffd84a;
+	opacity: 1;
 }
