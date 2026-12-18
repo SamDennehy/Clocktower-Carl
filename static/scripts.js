@@ -734,7 +734,7 @@ function calculateAndUpdateCharacterCount(playerCount, travelerCount) {
 
 function soundboardPlay(soundId) {
     const audioElement = document.getElementById(soundId);
-    if (audioElement) {
+    if (audioElement && audioToggle) {
         audioElement.currentTime = 0;
         audioElement.play();
     }
