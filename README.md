@@ -1,31 +1,15 @@
 # Clocktower Carl
 
-Clocktower Carl is a Discord bot and companion web dashboard for organizing games of *Blood on the Clocktower*. It can generate random scripts, track player statistics, manage timers, and provide optional voice-channel tools.
-
-## Important Notice
-
-Clocktower Carl is an unofficial, community-created project. It is not affiliated with, endorsed by, sponsored by, or approved by The Pandemonium Institute or the creators of *Blood on the Clocktower*.
-
-*Blood on the Clocktower* and related names, characters, and artwork belong to their respective owners. This project is intended for personal and community use.
-
-This project's web application portion is not intended to compete with or replace any official grimoire applications but instead to be used alongside official grimoire apps to display certain information to players while keeping character assignments secret.
+Clocktower Carl is a Discord bot and companion web app for organizing games of *Blood on the Clocktower*. It provides game tools, player statistics, script sharing, and optional Discord voice features.
 
 ## Features
 
-- Generate random scripts for supported *Blood on the Clocktower* editions and custom scripts
-- Use interactive Discord menus for alignment, character type, script, and game-result inputs
-- Record and display player statistics and win-rate leaderboards
-- Browser based display of timer and seating arrangement
-- Send messages from the dashboard
-- Join and leave Discord voice channels
-- Generate text-to-speech audio and play MP3 files in voice channels
-- Configure automatic reactions for messages from a selected Discord user
-- View bot logs through the dashboard
-
-## Limitations
-
-- Carl can only be connected to one Discord voice channel at a time across all servers where it is installed. Joining a voice channel in another server moves Carl out of its current channel.
-- Only one automatic-reaction rule can be active at a time: one Discord user and one emoji. Setting a new rule replaces the existing rule.
+- Generate random scripts and use interactive Discord menus for game setup and results
+- Record player statistics and view win-rate leaderboards
+- Use a browser-based timer and player seating display
+- Upload a JSON script to create a shareable page and QR code
+- Send dashboard messages, view bot logs, and control voice playback
+- Generate text-to-speech audio and configure automatic message reactions
 
 ## Requirements
 
@@ -34,7 +18,7 @@ This project's web application portion is not intended to compete with or replac
 - A PostgreSQL database
 - A Discord server where you can install the bot
 
-Install the Python dependencies:
+Install the dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -42,37 +26,64 @@ python -m pip install -r requirements.txt
 
 ## Configuration
 
-Create a `.env` file in the project root. Do not commit this file or share its values.
+Create a `.env` file in the project root. Keep it private and do not commit it.
 
 ```dotenv
 DISCORD_TOKEN=your-discord-bot-token
 DATABASE_URL=postgresql://user:password@host:5432/database
-FLASK_SECRET_KEY=replace-with-a-long-random-value
-DASHBOARD_PASSWORD=choose-a-dashboard-password
+FLASK_SECRET_KEY=use-a-long-random-secret
+DASHBOARD_PASSWORD=choose-a-strong-password
 RAINBOW_NAMES=Alice,Bob
+GOLD_NAMES=Sam
 ```
 
-The bot initializes its required statistics tables in the configured PostgreSQL database when it starts.
-`RAINBOW_NAMES` is an optional comma-separated list or JSON array; matching seating names are displayed with rainbow-colored text, regardless of capitalization.
+`DISCORD_TOKEN`, `DATABASE_URL`, `FLASK_SECRET_KEY`, and `DASHBOARD_PASSWORD` configure the bot, database, Flask sessions, and protected dashboard. The bot initializes its statistics tables in PostgreSQL.
 
-## Running Locally
+`RAINBOW_NAMES` and `GOLD_NAMES` are optional comma-separated lists or JSON arrays. Matching player names in the seating display are highlighted, regardless of capitalization.
 
-Start the bot and web dashboard with:
+## Run Locally
+
+Start the bot and web app:
 
 ```bash
 python main.py
 ```
 
-The web dashboard is served by Flask. The dashboard includes protected controls for sending messages, managing voice playback, and viewing logs.
+Open `http://127.0.0.1:5000`. The dashboard is at `/dashboard` and requires the password configured in `DASHBOARD_PASSWORD`. The `/health` endpoint returns the app's health status.
+
+## Share a Script
+
+1. Open **Share Script** in the web app, or go to `/scripts/upload`.
+2. Upload a JSON script containing character IDs listed in `data/roles.json`.
+3. Carl creates a shareable script page and QR code. The resulting page can be opened or shared with other players.
+
+Script files can be arrays of character IDs. Add an optional `_meta` entry to set the script's title and author:
+
+```json
+[
+  { "id": "_meta", "name": "Example Script", "author": "Storyteller" },
+  "washerwoman",
+  "librarian",
+  "imp"
+]
+```
+
+## Limitations
+
+- Carl can be connected to only one Discord voice channel at a time across all servers where it is installed. Joining another channel moves Carl from the current one.
+- Only one automatic-reaction rule can be active at a time. Setting a new user and emoji replaces the previous rule.
 
 ## Project Structure
 
 - `bot.py` - Discord bot commands, interactions, statistics, and voice features
-- `main.py` - Flask application and bot startup
-- `templates/` - Web dashboard and Grimoire pages
+- `main.py` - Flask routes, dashboard, script sharing, and bot startup
+- `templates/` - HTML templates for the Grimoire, dashboard, leaderboards, and script pages
 - `static/` - Stylesheets, JavaScript, and image/audio assets
-- `models.py` - Script data model
+- `data/` - Character roles, icons, jinxes, and night sheets
+- `requirements.txt` - Python dependencies
 
-## Disclaimer
+## Notice
 
-Use this project at your own risk. You are responsible for complying with Discord's Terms of Service, the rules of any server where you install the bot, and any applicable rights or licenses for content used with it.
+Clocktower Carl is an unofficial, community-created project. It is not affiliated with, endorsed by, sponsored by, or approved by The Pandemonium Institute or the creators of *Blood on the Clocktower*. This web app is intended to complement, not replace, official grimoire applications.
+
+*Blood on the Clocktower*, related names, characters, and artwork belong to their respective owners. Use this project at your own risk and comply with Discord's Terms of Service, your server's rules, and any applicable rights or licenses.
