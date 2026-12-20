@@ -11,6 +11,10 @@ import discord
 from dotenv import load_dotenv
 from flask import Flask, abort, jsonify, redirect, render_template, request, session, url_for
 
+import qrcode
+import io
+import base64
+
 load_dotenv()
 import bot
 
@@ -390,6 +394,110 @@ def ensure_bot_started():
         bot_thread = threading.Thread(target=start_bot, daemon=True, name="discord-bot")
         bot_thread.start()
 
+
+with open("data/roles.json", encoding="utf-8") as f:
+    roles = json.load(f)
+
+characters = {
+    role["id"]: role
+    for role in roles
+}
+
+with open("data/icons.json", encoding="utf-8") as f:
+    icons = json.load(f)
+
+def generate_qr(url):
+
+    img = qrcode.make(url)
+
+    buffer = io.BytesIO()
+
+    img.save(buffer, format="PNG")
+
+    return base64.b64encode(buffer.getvalue()).decode("utf-8")
+
+def encode_script(script):
+    ids = []
+    name = "Custom Script"
+    author = ""
+
+    for entry in script:
+        role_id = entry["id"] if isinstance(entry, dict) else entry
+
+        if role_id == "_meta":
+            if isinstance(entry, dict):
+                name = entry.get("name", name)
+                author = entry.get("author", "")
+            continue
+
+        if role_id not in characters:
+            raise ValueError(f"Unknown character: {role_id}")
+
+        ids.append(role_id)
+
+    if not ids:
+        raise ValueError("Empty script")
+
+    return ",".join(ids), name, author
+
+@app.route("/scripts/upload", methods=["GET", "POST"])
+def upload_script():
+
+    if request.method == "GET":
+        return render_template("upload_script.html")
+
+    file = request.files.get("script")
+
+    if not file:
+        return "No file uploaded", 400
+
+    script = json.load(file)
+
+    encoded, name, author = encode_script(script)
+
+    url = url_for(
+        "view_script",
+        roles=encoded,
+        name=name,
+        author=author,
+        _external=True
+    )
+
+    qr = generate_qr(url)
+
+    return render_template(
+        "share_script.html",
+        url=url,
+        qr=qr
+    )
+
+@app.route("/share")
+def share_script_redirect():
+    return redirect(url_for("upload_script"))
+
+@app.route("/scripts/view")
+def view_script():
+
+    ids = request.args.get("roles", "").split(",")
+    name = request.args.get("name", "Custom Script")
+    author = request.args.get("author", "")
+
+    script = []
+
+    for role_id in ids:
+
+        if role_id not in characters:
+            return "Invalid character ID", 400
+
+        script.append(characters[role_id])
+
+    return render_template(
+        "view_script.html",
+        script=script,
+        name=name,
+        author=author,
+        icons=icons
+    )
 
 if __name__ == '__main__':
     ensure_bot_started()

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clocktower Carl Script Sharer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='carl.ico') }}">
+</head>
+<body class="script-page">
+    <main class="script-view">
+        <header class="script-view-header">
+            <img
+                src="{{ url_for('static', filename='carl.png') }}"
+                alt=""
+                class="script-view-carl"
+            >
+            <h1>{{ name }}</h1>
+        </header>
+        <div class="script-info">
+            <p><strong>Author:</strong> {{ author }}</p>
+        </div>
+        <div class="script-content">
+            <div class="script-townsfolk">
+                <h2>Townsfolk</h2>
+                <ul>
+                    {% for role in script %}
+                        {% if role.team == 'townsfolk' %}
+                            <li class="script-role">
+                                <img
+                                    src="https://release.botc.app/resources/characters/{{ icons[role.id] }}"
+                                    alt="{{ role.name }}"
+                                    class="role-icon"
+                                >
+
+                                <div>
+                                    <strong>{{ role.name }}</strong>
+                                    - {{ role.ability }}
+                                </div>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="script-outsiders">
+                <h2>Outsiders</h2>
+                <ul>
+                    {% for role in script %}
+                        {% if role.team == 'outsider' %}
+                            <li class="script-role">
+                                <img
+                                    src="https://release.botc.app/resources/characters/{{ icons[role.id] }}"
+                                    alt="{{ role.name }}"
+                                    class="role-icon"
+                                >
+
+                                <div>
+                                    <strong>{{ role.name }}</strong>
+                                    - {{ role.ability }}
+                                </div>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="script-minions">
+                <h2>Minions</h2>
+                <ul>
+                    {% for role in script %}
+                        {% if role.team == 'minion' %}
+                            <li class="script-role">
+                                <img
+                                    src="https://release.botc.app/resources/characters/{{ icons[role.id] }}"
+                                    alt="{{ role.name }}"
+                                    class="role-icon"
+                                >
+
+                                <div>
+                                    <strong>{{ role.name }}</strong>
+                                    - {{ role.ability }}
+                                </div>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="script-demons">
+                <h2>Demon</h2>
+                <ul>
+                    {% for role in script %}
+                        {% if role.team == 'demon' %}
+                            <li class="script-role">
+                                <img
+                                    src="https://release.botc.app/resources/characters/{{ icons[role.id] }}"
+                                    alt="{{ role.name }}"
+                                    class="role-icon"
+                                >
+
+                                <div>
+                                    <strong>{{ role.name }}</strong>
+                                    - {{ role.ability }}
+                                </div>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </main>
+    <a href="https://bloodontheclocktower.com/pages/community-created-content-policy"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="ccc-logo">
+            <img src="https://release.botc.app/resources/community/ccc-parchment.png"
+                alt="Community Created Content">
+    </a>
+</body>

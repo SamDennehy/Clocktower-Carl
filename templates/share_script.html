@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clocktower Carl Script Sharer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='carl.ico') }}">
+</head>
+<body class="script-page">
+    <nav class="page-navigation" aria-label="Page navigation">
+        <button type="button" onclick="window.location.href='/'">Grimoire</button>
+        <button type="button" onclick="window.location.href='/dashboard'">Dashboard</button>
+        <button type="button" onclick="window.location.href='/leaderboard'">Leaderboard</button>
+        <button type="button" onclick="window.location.href='/scripts/upload'">Share Script</button>
+    </nav>
+    <main class="script-qrcode">
+        <div class="qrcode-container">
+            <img src="{{ url_for('static', filename='carl.png') }}" alt="Clocktower Carl Logo" class="qrcode-logo">
+            <h1>Scan the QR code below to view the script:</h1>
+            <img src="data:image/png;base64,{{ qr }}" alt="QR Code for script URL" class="script-qr">
+            <p>Or click the link below:</p>
+            <a href="{{ url }}">{{ url }}</a>
+        </div>
+    </main>
+    <a href="https://bloodontheclocktower.com/pages/community-created-content-policy"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="ccc-logo">
+            <img src="https://release.botc.app/resources/community/ccc-parchment.png"
+                alt="Community Created Content">
+    </a>
+</body>

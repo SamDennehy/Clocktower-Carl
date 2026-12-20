@@ -10,8 +10,9 @@
 <body>
     <nav class="page-navigation" aria-label="Page navigation">
         <button type="button" onclick="window.location.href='/'">Grimoire</button>
-        <!-- <button type="button" onclick="window.location.href='{{ url_for("log_stat_reminder") }}'">Log Stat Reminder</button> -->
+        <button type="button" onclick="window.location.href='/dashboard'">Dashboard</button>
         <button type="button" onclick="window.location.href='/leaderboard'">Leaderboard</button>
+        <button type="button" onclick="window.location.href='/scripts/upload'">Share Script</button>
     </nav>
     <header class="banner">
         <img src="{{ url_for('static', filename='carl.png') }}" alt="Clocktower Carl Banner">
@@ -77,5 +78,12 @@
         </section>
     </main>
     <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+    <a href="https://bloodontheclocktower.com/pages/community-created-content-policy"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="ccc-logo">
+            <img src="https://release.botc.app/resources/community/ccc-parchment.png"
+                alt="Community Created Content">
+    </a>
 </body>
 </html>

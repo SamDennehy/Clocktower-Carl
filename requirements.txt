@@ -9,3 +9,4 @@ PyNaCl
 davey
 edge-tts
 cachetools
+qrcode[pil]

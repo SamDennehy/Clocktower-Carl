@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clocktower Carl Script Sharer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='carl.ico') }}">
+</head>
+<body class="script-page">
+    <nav class="page-navigation" aria-label="Page navigation">
+        <button type="button" onclick="window.location.href='/'">Grimoire</button>
+        <button type="button" onclick="window.location.href='/dashboard'">Dashboard</button>
+        <button type="button" onclick="window.location.href='/leaderboard'">Leaderboard</button>
+        <button type="button" onclick="window.location.href='/scripts/upload'">Share Script</button>
+    </nav>
+    <main class="script-input">
+        <h1>Share Your Script</h1>
+        <form action="{{ url_for('upload_script') }}"
+            method="post"
+            enctype="multipart/form-data">
+
+            <label for="script">Upload your script:</label>
+
+            <input type="file"
+                id="script"
+                name="script"
+                accept=".json"
+                required>
+
+            <input type="submit" value="Share Script">
+        </form>
+
+    </main>
+    <a href="https://bloodontheclocktower.com/pages/community-created-content-policy"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="ccc-logo">
+            <img src="https://release.botc.app/resources/community/ccc-parchment.png"
+                alt="Community Created Content">
+    </a>
+</body>
