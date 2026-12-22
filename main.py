@@ -403,6 +403,29 @@ characters = {
     for role in roles
 }
 
+with open("data/jinxes.json", encoding="utf-8") as f:
+    jinxjson = json.load(f)
+
+jinxes = {
+    jinx["id"]: jinx["jinx"]
+    for jinx in jinxjson
+}
+
+def get_script_jinxes(role_ids):
+    script_jinxes = []
+    role_set = set(role_ids)
+
+    for role_id in role_ids:
+        for jinx in jinxes.get(role_id, []):
+            if jinx["id"] in role_set:
+                script_jinxes.append({
+                    "role1": characters[role_id],
+                    "role2": characters[jinx["id"]],
+                    "reason": jinx["reason"]
+                })
+
+    return script_jinxes
+
 with open("data/icons.json", encoding="utf-8") as f:
     icons = json.load(f)
 
@@ -434,7 +457,7 @@ def encode_script(script):
             raise ValueError(f"Unknown character: {role_id}")
 
         ids.append(role_id)
-
+            
     if not ids:
         raise ValueError("Empty script")
 
@@ -453,11 +476,11 @@ def upload_script():
 
     script = json.load(file)
 
-    encoded, name, author = encode_script(script)
+    roles, name, author = encode_script(script)
 
     url = url_for(
         "view_script",
-        roles=encoded,
+        roles=roles,
         name=name,
         author=author,
         _external=True
@@ -478,24 +501,27 @@ def share_script_redirect():
 @app.route("/scripts/view")
 def view_script():
 
-    ids = request.args.get("roles", "").split(",")
+    role_ids = request.args.get("roles", "").split(",")
     name = request.args.get("name", "Custom Script")
     author = request.args.get("author", "")
 
     script = []
 
-    for role_id in ids:
+    for role_id in role_ids:
 
         if role_id not in characters:
             return "Invalid character ID", 400
 
         script.append(characters[role_id])
 
+    script_jinxes = get_script_jinxes(role_ids)
+
     return render_template(
         "view_script.html",
         script=script,
         name=name,
         author=author,
+        jinxes=script_jinxes,
         icons=icons
     )
 

@@ -15,12 +15,67 @@
                 alt=""
                 class="script-view-carl"
             >
-            <h1>{{ name }}</h1>
+            <h1>{% if name %}{{ name }}{% else %}Custom Script{% endif %}</h1>
         </header>
         <div class="script-info">
-            <p><strong>Author:</strong> {{ author }}</p>
+            <p>{% if author %}<strong>Author:</strong> {{ author }}{% else %}<strong>Author:</strong> Anonymous{% endif %}</p>
         </div>
         <div class="script-content">
+            {% set npcs = script
+                | selectattr('team', 'in', ['fabled', 'loric'])
+                | list %}
+
+            {% if npcs %}
+                <div class="script-npcs">
+                    <h2><span style="color:#D4A017">Fabled</span>/<span style="color:#3B7A57">Loric</span></h2>
+                    <ul>
+                        {% for role in npcs %}
+                            <li class="script-role">
+                                <img
+                                    src="https://release.botc.app/resources/characters/{{ icons[role.id] }}"
+                                    alt="{{ role.name }}"
+                                    class="role-icon"
+                                >
+
+                                <div>
+                                    <strong>{{ role.name }}</strong>
+                                    - {{ role.ability }}
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+            {% if jinxes %}
+                <div class="script-jinxes">
+                    <ul>
+                        <h2>Jinxes</h2>
+                        {% for jinx in jinxes %}
+                            <li class="script-role">
+                                <img
+                                    src="https://release.botc.app/resources/characters/{{ icons[jinx.role1.id] }}"
+                                    class="role-icon"
+                                    alt="{{ jinx.role1.name }}"
+                                >
+
+                                <img
+                                    src="https://release.botc.app/resources/characters/{{ icons[jinx.role2.id] }}"
+                                    class="role-icon"
+                                    alt="{{ jinx.role2.name }}"
+                                >
+
+                                <div>
+                                    <strong>
+                                        {{ jinx.role1.name }} &
+                                        {{ jinx.role2.name }}
+                                    </strong>
+                                    <p>{{ jinx.reason }}</p>
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
             <div class="script-townsfolk">
                 <h2>Townsfolk</h2>
                 <ul>

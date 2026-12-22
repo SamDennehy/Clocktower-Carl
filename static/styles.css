@@ -1306,6 +1306,10 @@ body.hell-active .grimoire-shell input::placeholder {
 	color: #ff8585;
 }
 
+.script-jinxes {
+	color: #D4A017;
+}
+
 .script-role {
 	display: flex;
 	align-items: center;
