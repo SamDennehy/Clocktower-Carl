@@ -27,7 +27,19 @@
 
             {% if npcs %}
                 <div class="script-npcs">
-                    <h2><span style="color:#D4A017">Fabled</span>/<span style="color:#3B7A57">Loric</span></h2>
+                    <div class="script-team-heading">
+                        <img
+                            src="https://release.botc.app/resources/characters/generic/fabled.webp"
+                            alt="fabled"
+                            class="role-icon"
+                        >
+                        <h2><span style="color:#D4A017">Fabled</span>/<span style="color:#6A8E23">Loric</span></h2>
+                        <img
+                            src="https://release.botc.app/resources/characters/generic/loric.webp"
+                            alt="loric"
+                            class="role-icon"
+                        >
+                    </div>
                     <ul>
                         {% for role in npcs %}
                             <li class="script-role">
@@ -48,8 +60,20 @@
             {% endif %}
             {% if jinxes %}
                 <div class="script-jinxes">
-                    <ul>
+                    <div class="script-team-heading">
+                        <img
+                            src="https://release.botc.app/resources/characters/fabled/djinn.webp"
+                            alt="djinn"
+                            class="role-icon"
+                        >
                         <h2>Jinxes</h2>
+                        <img
+                            src="https://release.botc.app/resources/characters/fabled/djinn.webp"
+                            alt="djinn"
+                            class="role-icon"
+                        >
+                    </div>
+                    <ul>
                         {% for jinx in jinxes %}
                             <li class="script-role">
                                 <img
@@ -77,7 +101,19 @@
                 </div>
             {% endif %}
             <div class="script-townsfolk">
-                <h2>Townsfolk</h2>
+                <div class="script-team-heading">
+                    <img
+                        src="https://release.botc.app/resources/characters/generic/townsfolk.webp"
+                        alt="townsfolk"
+                        class="role-icon"
+                    >
+                    <h2>Townsfolk</h2>
+                    <img
+                        src="https://release.botc.app/resources/characters/generic/townsfolk.webp"
+                        alt="townsfolk"
+                        class="role-icon"
+                    >
+                </div>
                 <ul>
                     {% for role in script %}
                         {% if role.team == 'townsfolk' %}
@@ -98,7 +134,19 @@
                 </ul>
             </div>
             <div class="script-outsiders">
-                <h2>Outsiders</h2>
+                <div class="script-team-heading">
+                    <img
+                        src="https://release.botc.app/resources/characters/generic/outsider.webp"
+                        alt="outsider"
+                        class="role-icon"
+                    >
+                    <h2>Outsiders</h2>
+                    <img
+                        src="https://release.botc.app/resources/characters/generic/outsider.webp"
+                        alt="outsider"
+                        class="role-icon"
+                    >
+                </div>
                 <ul>
                     {% for role in script %}
                         {% if role.team == 'outsider' %}
@@ -119,7 +167,19 @@
                 </ul>
             </div>
             <div class="script-minions">
-                <h2>Minions</h2>
+                <div class="script-team-heading">
+                    <img
+                        src="https://release.botc.app/resources/characters/generic/minion.webp"
+                        alt="minion"
+                        class="role-icon"
+                    >
+                    <h2>Minions</h2>
+                    <img
+                        src="https://release.botc.app/resources/characters/generic/minion.webp"
+                        alt="minion"
+                        class="role-icon"
+                    >
+                </div>
                 <ul>
                     {% for role in script %}
                         {% if role.team == 'minion' %}
@@ -140,7 +200,19 @@
                 </ul>
             </div>
             <div class="script-demons">
-                <h2>Demons</h2>
+                <div class="script-team-heading">
+                    <img
+                        src="https://release.botc.app/resources/characters/generic/demon.webp"
+                        alt="demon"
+                        class="role-icon"
+                    >
+                    <h2>Demons</h2>
+                    <img
+                        src="https://release.botc.app/resources/characters/generic/demon.webp"
+                        alt="demon"
+                        class="role-icon"
+                    >
+                </div>
                 <ul>
                     {% for role in script %}
                         {% if role.team == 'demon' %}
@@ -160,6 +232,40 @@
                     {% endfor %}
                 </ul>
             </div>
+            {% set travellers = script | selectattr('team', 'equalto', 'traveller') | list %}
+            {% if travellers %}
+                <div class="script-travellers">
+                    <div class="script-team-heading">
+                        <img
+                            src="https://release.botc.app/resources/characters/generic/traveller.webp"
+                            alt="traveller"
+                            class="role-icon"
+                        >
+                        <h2>Travellers</h2>
+                        <img
+                            src="https://release.botc.app/resources/characters/generic/traveller.webp"
+                            alt="traveller"
+                            class="role-icon"
+                        >
+                    </div>
+                    <ul>
+                        {% for role in travellers %}
+                            <li class="script-role">
+                                <img
+                                    src="https://release.botc.app/resources/characters/{{ icons[role.id] }}"
+                                    alt="{{ role.name }}"
+                                    class="role-icon"
+                                >
+
+                                <div>
+                                    <strong>{{ role.name }}</strong>
+                                    - {{ role.ability }}
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
         </div>
     </main>
     <a href="https://bloodontheclocktower.com/pages/community-created-content-policy"

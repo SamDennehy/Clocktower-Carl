@@ -4,6 +4,10 @@ body {
 	margin: 0;
 }
 
+html {
+	zoom: 0.8;
+}
+
 body {
 	margin: 0;
 	font-family: Arial, sans-serif;
@@ -1273,6 +1277,30 @@ body.hell-active .grimoire-shell input::placeholder {
 	background: rgba(0, 0, 0, 0.18);
 }
 
+.script-npcs,
+.script-jinxes,
+.script-travellers {
+	grid-column: 1 / -1;
+}
+
+.script-team-heading {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.65rem;
+	margin-bottom: 0.75rem;
+}
+
+.script-team-heading h2 {
+	margin: 0;
+}
+
+.script-team-heading .role-icon {
+	width: 40px;
+	height: 40px;
+	flex: 0 0 40px;
+}
+
 .script-content h2 {
 	margin: 0 0 0.75rem;
 	font-size: 1.15rem;
@@ -1306,8 +1334,16 @@ body.hell-active .grimoire-shell input::placeholder {
 	color: #ff8585;
 }
 
+.script-npcs {
+	color: #D4A017;
+}
+
 .script-jinxes {
 	color: #D4A017;
+}
+
+.script-travellers {
+	color: #ff4dca;
 }
 
 .script-role {
