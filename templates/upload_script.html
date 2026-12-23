@@ -14,13 +14,22 @@
         <button type="button" onclick="window.location.href='/leaderboard'">Leaderboard</button>
         <button type="button" onclick="window.location.href='/scripts/upload'">Share Script</button>
     </nav>
-    <main class="script-input">
-        <h1>Share Your Script</h1>
+    <h1>Script Sharer</h1>
+    <h2>Upload a custom script or select an existing one</h2>
+    <img src="{{ url_for('static', filename='carl.png') }}" alt="" class="script-view-carl">
+    <div class="script-input">
+        <img src="https://release.botc.app/resources/editions/custom/logo.webp" alt="custom edition logo" class="edition-logo">
         <form action="{{ url_for('upload_script') }}"
             method="post"
             enctype="multipart/form-data">
 
             <label for="script">Upload your script:</label>
+
+            <input type="text"
+                id="edition"
+                name="edition"
+                value="custom"
+                hidden>
 
             <input type="file"
                 id="script"
@@ -30,8 +39,57 @@
 
             <input type="submit" value="Share Script">
         </form>
+    </div>
+    <div class="default-scripts">
+        <div class="script-input">
+            <form action="{{ url_for('upload_script') }}"
+                method="post"
+                enctype="multipart/form-data">
 
-    </main>
+                <input type="text"
+                    id="edition"
+                    name="edition"
+                    value="tb"
+                    hidden>
+
+                <button type="submit" class="edition-submit">
+                    <img src="https://release.botc.app/resources/editions/tb/logo.webp" alt="Share Trouble Brewing script" class="edition-logo">
+                </button>
+            </form>
+        </div>
+        <div class="script-input">
+            <form action="{{ url_for('upload_script') }}"
+                method="post"
+                enctype="multipart/form-data">
+
+                <input type="text"
+                    id="edition"
+                    name="edition"
+                    value="bmr"
+                    hidden>
+
+                <button type="submit" class="edition-submit">
+                    <img src="https://release.botc.app/resources/editions/bmr/logo.webp" alt="Share Bad Moon Rising script" class="edition-logo">
+                </button>
+            </form>
+        </div>
+        <div class="script-input">
+            <form action="{{ url_for('upload_script') }}"
+                method="post"
+                enctype="multipart/form-data">
+
+                <input type="text"
+                    id="edition"
+                    name="edition"
+                    value="snv"
+                    hidden>
+
+                <button type="submit" class="edition-submit">
+                    <img src="https://release.botc.app/resources/editions/snv/logo.webp" alt="Share Sects and Violets script" class="edition-logo">
+                </button>
+            </form>
+        </div>
+    </div>
     <a href="https://bloodontheclocktower.com/pages/community-created-content-policy"
         target="_blank"
         rel="noopener noreferrer"

@@ -466,17 +466,90 @@ def encode_script(script):
 @app.route("/scripts/upload", methods=["GET", "POST"])
 def upload_script():
 
+    trouble_brewing = [
+        # Townsfolk
+        "washerwoman", "librarian", "investigator", "chef",
+        "empath", "fortuneteller", "undertaker", "monk",
+        "ravenkeeper", "virgin", "slayer", "soldier", "mayor",
+
+        # Outsiders
+        "butler", "drunk", "recluse", "saint",
+
+        # Minions
+        "poisoner", "spy", "scarletwoman", "baron",
+
+        # Demons
+        "imp",
+
+        # Travellers
+        "scapegoat", "gunslinger", "beggar", "bureaucrat", "thief"
+    ]
+    bad_moon_rising = [
+        # Townsfolk
+        "grandmother", "sailor", "chambermaid", "exorcist",
+        "innkeeper", "gambler", "gossip", "courtier",
+        "professor", "minstrel", "tealady", "pacifist", "fool",
+
+        # Outsiders
+        "goon", "lunatic", "tinker", "moonchild",
+
+        # Minions
+        "godfather", "devilsadvocate", "assassin", "mastermind",
+
+        # Demons
+        "zombuul", "pukka", "shabaloth", "po",
+
+        # Travellers
+        "apprentice", "matron", "voudon", "judge", "bishop"
+    ]
+    sects_and_violets = [
+        # Townsfolk
+        "clockmaker", "dreamer", "snakecharmer", "mathematician",
+        "flowergirl", "towncrier", "oracle", "savant",
+        "seamstress", "philosopher", "artist", "juggler", "sage",
+
+        # Outsiders
+        "mutant", "sweetheart", "barber", "klutz",
+
+        # Minions
+        "eviltwin", "witch", "cerenovus", "pithag",
+
+        # Demons
+        "fanggu", "vigormortis", "nodashii", "vortox",
+
+        # Travellers
+        "butcher", "bonecollector", "harlot", "barista", "deviant"
+    ]
+
+    edition_dict = {
+        "tb": trouble_brewing,
+        "bmr": bad_moon_rising,
+        "snv": sects_and_violets
+    }
+    
     if request.method == "GET":
         return render_template("upload_script.html")
 
-    file = request.files.get("script")
+    edition = request.form.get("edition", "custom")
 
-    if not file:
-        return "No file uploaded", 400
+    if edition == "custom":
 
-    script = json.load(file)
+        file = request.files.get("script")
 
-    roles, name, author = encode_script(script)
+        if not file:
+            return "No file uploaded", 400
+
+        script = json.load(file)
+
+        roles, name, author = encode_script(script)
+
+    else:
+        if edition not in edition_dict:
+            return "Invalid edition", 400
+
+        roles = ",".join(edition_dict[edition])
+        name = "Trouble Brewing" if edition == "tb" else "Bad Moon Rising" if edition == "bmr" else "Sects and Violets"
+        author = "The Pandemonium Institute"
 
     url = url_for(
         "view_script",
