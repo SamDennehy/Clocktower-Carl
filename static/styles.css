@@ -186,8 +186,13 @@ h1 {
 	flex: 1;
 	width: 100%;
 	box-sizing: border-box;
-	background-color: rgb(57, 10, 58);
+	background: linear-gradient(to bottom, rgba(57, 10, 58, 0.9), rgba(222, 7, 225, 0.7));
 	padding: clamp(0.75rem, 2vw, 2rem);
+}
+
+body .grimoire-shell input::placeholder {
+	color: #878787;
+	opacity: 1;
 }
 
 .grimoire-shell .timer {
@@ -364,7 +369,7 @@ h1 {
 	padding: 0.7rem 0.85rem;
 	border: 2px solid rgb(128, 47, 128);
 	border-radius: 5px;
-	background: rgba(255, 255, 255, 0.2);
+	background: rgba(255, 255, 255, 0.1);
 	color: #ffffff;
 	font-size: clamp(1rem, 1.5vw, 1.2rem);
 }
@@ -376,13 +381,13 @@ h1 {
 
 .grimoire-shell button {
 	padding: 0.75rem 1rem;
-	background: rgb(128, 47, 128);
+	background: rgb(68, 11, 68);
 	color: #ffffff;
 	font-size: clamp(0.95rem, 1.5vw, 1.1rem);
 }
 
 .grimoire-shell button:hover {
-	background: rgb(97, 31, 97);
+	background: rgb(26, 1, 26);
 }
 
 .seating-panel {
@@ -997,23 +1002,23 @@ button:hover {
 
 .townsfolk-count{
 	color: #1063a3;
-	font-size: 1.5rem;
+	font-size: 2rem;
 }
 .outsider-count{
 	color: #76c7ea;
-	font-size: 1.5rem;
+	font-size: 2rem;
 }
 .minion-count{
 	color: #e8923a;
-	font-size: 1.5rem;
+	font-size: 2rem;
 }
 .demon-count{
 	color: #f80e06;
-	font-size: 1.5rem;
+	font-size: 2rem;
 }
 .traveler-count{
 	color: #fa0089;
-	font-size: 1.5rem;
+	font-size: 2rem;
 }
 .player-count{
 	color: #f7d774;
@@ -1021,12 +1026,12 @@ button:hover {
 	align-items: center;
 	justify-content: center;
 	flex-basis: 100%;
-	font-size: 1.5rem;
+	font-size: 2rem;
 }
 .need-travelers-message {
-	display: flex;
-	align-items: center;
-	justify-content: center;
+	width: 100%;
+	box-sizing: border-box;
+	text-align: center;
 	color: #fa0089;
 	flex-basis: 100%;
 	font-size: 1.5rem;
@@ -1097,7 +1102,9 @@ body.hell-active .page-navigation {
 }
 
 body.hell-active .grimoire-shell {
-	background-color: #1b0b0e;
+	background:
+		radial-gradient(ellipse at 50% 100%, rgba(255, 102, 0, 0.5) 0%, rgba(170, 35, 18, 0.25) 35%, transparent 72%),
+		linear-gradient(to top, #4a1510 0%, #1b0b0e 58%, #16090b 100%);
 }
 
 body.hell-active .watching-message,
@@ -1135,6 +1142,27 @@ body.hell-active .grimoire-shell button {
 body.hell-active button:hover,
 body.hell-active .grimoire-shell button:hover {
 	background-color: #a33125;
+}
+
+body.hell-active .ghost-vote-button.active {
+	border-color: #ffc46b;
+	background-color: rgba(255, 102, 0, 0.9);
+	color: #fff0e8;
+	filter: none;
+}
+
+body.hell-active .ghost-vote-button.active:hover {
+	background-color: #ff8c1a;
+}
+
+body.hell-active .ghost-vote-button.dead {
+	border-color: #010101;
+	background-color: rgba(10, 10, 10, 0.9);
+	color: #8b7774;
+}
+
+body.hell-active .ghost-vote-button.dead:hover {
+	background-color: rgba(10, 10, 10, 0.9);
 }
 
 body.hell-active .player-seating {
@@ -1178,7 +1206,7 @@ body.hell-active :is(
 	p,
 	label,
 	a,
-	button:not(.talking-button):not(.player-seat-button),
+	button:not(.talking-button):not(.player-seat-button):not(.ghost-vote-button),
 	input,
 	select,
 	option
@@ -1500,7 +1528,7 @@ body.hell-active .grimoire-shell input::placeholder {
 }
 
 .script-qrcode {
-	width: min(640px, calc(100% - 2rem));
+	width: min(900px, calc(100% - 2rem));
 }
 
 .qrcode-container {
@@ -1508,11 +1536,12 @@ body.hell-active .grimoire-shell input::placeholder {
 	flex-direction: column;
 	align-items: center;
 	text-align: center;
+	width: 100%;
 }
 
 .qrcode-logo {
-	width: 72px;
-	height: 72px;
+	width: 144px;
+	height: 144px;
 	margin-bottom: 1rem;
 	border: 2px solid rgba(247, 215, 116, 0.75);
 	border-radius: 50%;
@@ -1522,8 +1551,9 @@ body.hell-active .grimoire-shell input::placeholder {
 
 .script-qr {
 	display: block;
-	width: min(320px, 75vw);
+	width: min(640px, 100%);
 	height: auto;
+	box-sizing: border-box;
 	margin: 0.25rem auto 1rem;
 	padding: 0.65rem;
 	border: 1px solid rgba(255, 255, 255, 0.2);
@@ -1554,7 +1584,7 @@ body.hell-active .grimoire-shell input::placeholder {
 
 .ccc-logo img {
 	display: block;
-	width: 90px;
+	width: 160px;
 	height: auto;
 }
 
